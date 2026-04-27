@@ -1,0 +1,213 @@
+/* TẤT CẢ CODE CSS CHUNG CHO HEADER, NAV, FOOTER ĐÃ CHUYỂN SANG styleprj.css */
+
+/* =======================================================
+   1. KHUNG SƯỜN RIÊNG CHO TRANG CHỦ (Thay thế Body cũ)
+   ======================================================= */
+.layout-trang-chu {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 30px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+/* =======================================================
+   2. TIN NỔI BẬT & TIN PHỤ (CỘT MAIN BÊN TRÁI)
+   ======================================================= */
+.container {
+  width: 100%;
+}
+.featured-top {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.featured_img {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.featured-top img {
+  width: 100%;
+  transition: 0.4s;
+}
+.featured-top img:hover {
+  transform: scale(1.1);
+}
+.featured-title {
+  width: 100%;
+  font-size: 30px;
+  font-family: "Playfair Display", serif; /* Đã nâng cấp font xịn */
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+/* --- Tin phụ --- */
+.sub-featured-grid {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.sub-item {
+  flex: 1;
+}
+.sub_img {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.sub-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+.sub_img:hover img {
+  transform: scale(1.1);
+}
+.sub-item h4 {
+  margin-top: 10px;
+  font-family: "Playfair Display", serif; /* Đã nâng cấp font xịn */
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* --- Danh sách tin tức --- */
+.list_news {
+  width: 100%;
+}
+.news_item {
+  display: flex;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #ccc;
+}
+.news_img {
+  width: 180px;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 6px;
+  flex-shrink: 0; /* Ép ảnh không bị móp khi chữ quá dài */
+}
+.news_img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+.news_img:hover img {
+  transform: scale(1.1);
+}
+.news_items_content {
+  flex: 1;
+}
+.news_items_content h4 {
+  font-family: "Playfair Display", serif; /* Đã nâng cấp font xịn */
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.meta {
+  font-size: 13px;
+  color: gray;
+  margin-top: 5px;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+/* =======================================================
+   3. TIN HOT TREND (CỘT ASIDE BÊN PHẢI)
+   ======================================================= */
+.news_trending {
+  padding: 15px;
+  border-radius: 10px;
+}
+.news_trending h1 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  border-left: 4px solid red;
+  padding-left: 10px;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.news_trending_item {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 15px;
+}
+.news_trending_item h2 {
+  font-size: 17px;
+  font-weight: 700;
+  font-family: "Playfair Display", serif; /* Đã nâng cấp font xịn */
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.row_content {
+  display: flex;
+  gap: 15px;
+}
+.news_trending_img {
+  width: 180px;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.news_trending_img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+.news_trending_img:hover img {
+  transform: scale(1.1);
+}
+.news_trending_item h4 {
+  font-size: 14px;
+  color: #555;
+  margin-top: 0px;
+  line-height: 1.5;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+/* =======================================================
+   4. RESPONSIVE GIAO DIỆN ĐIỆN THOẠI (CHỈ XỬ LÝ PHẦN RUỘT)
+   ======================================================= */
+@media screen and (max-width: 768px) {
+  /* Ép 2 cột thành 1 cột dọc */
+  .layout-trang-chu {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Bẻ các khối tin tức nằm ngang thành nằm dọc để không tràn viền */
+  .sub-featured-grid,
+  .news_item,
+  .row_content {
+    flex-direction: column;
+  }
+
+  /* Cho ảnh tràn đầy chiều ngang trên điện thoại */
+  .news_img,
+  .news_trending_img {
+    width: 100%;
+    height: auto;
+  }
+
+  .news_img img,
+  .news_trending_img img {
+    aspect-ratio: 16/9; /* Giữ tỷ lệ ảnh cho đẹp */
+  }
+}
+.featured_img img {
+  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+.news_trending_item h2 {
+  font-size: 20px;
+  text-align: center;
+}
